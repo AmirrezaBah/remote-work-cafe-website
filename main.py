@@ -33,7 +33,7 @@ class Base(DeclarativeBase):
 
 db = SQLAlchemy(model_class=Base)
 
-app.config["SQLALCHEMY_DATABASE_URI"] = os.getenv('DB_URL', "sqlite:///all_cafes.db")
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get('DB_URI', "sqlite:///all_cafes.db")
 app.config['SECRET_KEY'] = os.getenv('SECRET_KEY')
 login_manager.init_app(app)
 
