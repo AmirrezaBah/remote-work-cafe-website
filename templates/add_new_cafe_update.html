@@ -1,0 +1,12 @@
+{% from 'bootstrap5/form.html' import render_form %}
+<link href="{{ url_for('static', filename='css/styles.css') }}" rel="stylesheet">
+{% extends 'index.html' %}
+{% block title %} Add New Café {% endblock %}
+{% block content %}
+            <div class="container" style="margin-bottom: 2cm; margin-top: 3cm;">
+              <div class="text-start mt-5">
+                  {{ form.csrf_token }}
+                  {{ render_form(form, novalidate = True) }}
+              </div>
+            </div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "index.html" %}
+{% block title %}Get All Cafés{% endblock %}
+{% block content %}
+            <div class="container">
+            <div class="text-center mt-5">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">ID</th>
+                      <th scope="col">Name</th>
+                      <th scope="col">Map URL</th>
+                      <th scope="col">Img URL</th>
+                      <th scope="col">Location</th>
+                      <th scope="col">Has Sockets?</th>
+                      <th scope="col">Has Toilets?</th>
+                      <th scope="col">Has Wi-Fi?</th>
+                      <th scope="col">Can Take Calls?</th>
+                      <th scope="col">Num Seats</th>
+                      <th scope="col">Coffee Price</th>
+                      {% if current_user.is_authenticated %}
+                        <th scope="col">Configure Status</th>
+                      {% endif %}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for cafe in cafes %}
+                        <tr>
+                            <th scope="row">{{ cafe.id }}</th>
+                            <td>{{ cafe.name }}</td>
+                            <td><a href="{{ cafe.map_url }}">Google Maps</a></td>
+                            <td><a href="{{ cafe.img_url }}">View Image</a></td>
+                            <td>{{ cafe.location }}</td>
+                            <td>{{ cafe.has_sockets }}</td>
+                            <td>{{ cafe.has_toilet }}</td>
+                            <td>{{ cafe.has_wifi }}</td>
+                            <td>{{ cafe.can_take_calls }}</td>
+                            <td>{{ cafe.seats }}</td>
+                            <td>{{ cafe.coffee_price }}</td>
+                            {% if current_user.is_authenticated %}
+                                <td><a href="{{ url_for('update_cafe',cafe_id=cafe.id) }}">Update </a>
+                                {% if current_user.id == 1 %}
+                                    <a href="{{ url_for('delete_cafe', cafe_id = cafe.id) }}"> | Delete</a>
+                                </td>
+                                {% endif %}
+                            {% endif %}
+                        </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+            </div>
+                <a href="{{ url_for('homepage') }}">Go Back to Homepage</a>
+        </div>
+{% endblock %}
