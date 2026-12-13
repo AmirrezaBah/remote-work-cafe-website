@@ -122,6 +122,12 @@ class CafeTests(unittest.TestCase):
         self.assertEqual(self.client.post('/logout').status_code, 400)
         self.assertEqual(self.client.post('/add-new-cafe', data=details()).status_code, 400)
 
+    def test_admin_must_exist(self):
+        with self.assertRaisesRegex(RuntimeError, 'existing account'):
+            create_app(dict(TESTING=True, SECRET_KEY='test-only',
+                            SQLALCHEMY_DATABASE_URI='sqlite:///:memory:',
+                            ADMIN_USER_ID=1))
+
     def test_safe_urls(self):
         for url in ('https://example.com/path', 'http://example.org'):
             self.assertTrue(safe_url(url))
