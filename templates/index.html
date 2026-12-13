@@ -3,11 +3,11 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
+        <meta name="description" content="Discover and contribute work-friendly cafés." />
         <meta name="author" content="" />
         <title>{% block title %}Work-Friendly Cafés{% endblock %}</title>
         <!-- Favicon-->
-        <link rel="icon" type="image/x-icon" href="static/favicon.ico" />
+        <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}" />
         <!-- Core theme CSS (includes Bootstrap)-->
         <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
     </head>
@@ -23,7 +23,7 @@
                         <li class="nav-item"><a class="nav-link" href="{{ url_for('get_all_cafes') }}">See All Cafés</a></li>
                         {% if current_user.is_authenticated %}
                             <li class="nav-item"><a class="nav-link" href="{{ url_for('add_new_cafe') }}">Add New Café</a></li>
-                            <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}">Logout</a></li>
+                            <li class="nav-item"><form method="post" action="{{ url_for('logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button type="submit" class="btn btn-link nav-link">Logout</button></form></li>
                         {% else %}
                             <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
                             <li class="nav-item"><a class="nav-link" href="{{ url_for('signup') }}">Signup!</a></li>
@@ -41,6 +41,9 @@
             </div>
         </nav>
         <!-- Page content-->
+        {% for message in get_flashed_messages() %}
+        <div class="container mt-3"><div class="alert alert-info" role="alert">{{ message }}</div></div>
+        {% endfor %}
         {% block content %}
         <div class="container">
             <div class="text-center mt-5">
