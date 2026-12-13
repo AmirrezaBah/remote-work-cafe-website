@@ -152,6 +152,7 @@ def create_app(config=None):
         ADMIN_USER_ID=int(admin_id) if admin_id.isdecimal() and int(admin_id) > 0 else None,
         SESSION_COOKIE_HTTPONLY=True,
         SESSION_COOKIE_SAMESITE='Lax',
+        SESSION_COOKIE_SECURE=os.getenv('SESSION_COOKIE_SECURE', '').lower() in ('1', 'true', 'yes'),
     )
     if config:
         app.config.update(config)
@@ -275,6 +276,9 @@ def create_app(config=None):
 
     with app.app_context():
         db.create_all()
+        configured_admin = app.config['ADMIN_USER_ID']
+        if configured_admin is not None and db.session.get(User, configured_admin) is None:
+            raise RuntimeError('ADMIN_USER_ID must identify an existing account.')
     return app
 
 
