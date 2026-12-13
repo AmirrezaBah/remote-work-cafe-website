@@ -1,27 +1,14 @@
 {% from 'bootstrap5/form.html' import render_form %}
 {% extends 'index.html' %}
-{% block title %}Become Ambassadeur!{% endblock %}
+{% block title %}Sign up{% endblock %}
 {% block content %}
-  {% with messages = get_flashed_messages() %}
-    {% if messages %}
-      <div class="container mt-3 text-center">
-        {% for message in messages %}
-          <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            {{ message | safe }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-          </div>
-        {% endfor %}
-      </div>
-    {% endif %}
-  {% endwith %}
-
+  
   <!-- Form Card Container -->
   <div class="container d-flex justify-content-center">
     <div class="text-left mt-5" style="border: 3px solid lightblue; margin-top: 3cm">
       <div class="card" style="width: 20rem;">
         <img class="card-img-top" src="https://files.idyllic.app/files/static/2545850?width=1080&optimizer=image" alt="Coffee Image Pixelated">
         <div class="card-body">
-            {{ form.csrf_token }}
             {{ render_form(form, novalidate=True) }}
         </div>
       </div>
