@@ -76,7 +76,7 @@ from main import db, User
 db.session.execute(db.select(User.id, User.username)).all()
 ```
 
-Exit the shell and set `ADMIN_USER_ID` to the verified existing account ID. Never reserve a future or unregistered ID in a publicly accessible database. Do not assign administrator privileges to the first registrant automatically.
+Exit the shell and set `ADMIN_USER_ID` to the verified existing account ID. Startup rejects an administrator ID that does not identify an existing account. Never reserve a future or unregistered ID in a publicly accessible database. Do not assign administrator privileges to the first registrant automatically.
 
 ## Configuration
 
@@ -85,6 +85,7 @@ Exit the shell and set `ADMIN_USER_ID` to the verified existing account ID. Neve
 | `SECRET_KEY` | Private persistent session and CSRF signing key |
 | `DB_URI` | SQLAlchemy database URI (default SQLite) |
 | `ADMIN_USER_ID` | Verified existing administrator account ID; unset by default |
+| `SESSION_COOKIE_SECURE` | Set to `1` when serving exclusively over HTTPS |
 
 For local use a random secret is generated if none is set; sessions expire when the app restarts. Configure a persistent secret for hosted or multi-worker use. Environment variables are read directly, not automatically from a .env file.
 
@@ -122,7 +123,7 @@ Gunicorn is installed on non-Windows systems; PostgreSQL support uses the single
 python -m unittest -v
 ```
 
-Ten test methods cover registration, authentication, legacy hashes, empty database behavior, searches, duplicate submissions, URL validation, contributor/administrator permissions, missing records and CSRF. They use isolated in-memory SQLite databases.
+Eleven test methods cover registration, authentication, legacy hashes, empty database behavior, searches, duplicate submissions, URL validation, contributor/administrator permissions, missing records and CSRF. They use isolated in-memory SQLite databases.
 
 ## Project structure
 
