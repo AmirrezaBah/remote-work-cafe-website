@@ -3,24 +3,11 @@
 {% block title %} Login {% endblock %}
 {% block content %}
 
-  {% with messages = get_flashed_messages() %}
-    {% if messages %}
-      <div class="container mt-3 text-center">
-        {% for message in messages %}
-          <div class="alert alert-danger alert-dismissible fade show" role="alert">
-            {{ message | safe }}
-            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-          </div>
-        {% endfor %}
-      </div>
-    {% endif %}
-  {% endwith %}
-  <div class="container d-flex justify-content-center">
+    <div class="container d-flex justify-content-center">
     <div class="text-left mt-5" style="border: 3px solid lightblue">
       <div class="card" style="width: 20rem;">
         <img class="card-img-top" src="https://files.idyllic.app/files/static/2511650" alt="Coffee Image Pixelated">
         <div class="card-body">
-            {{ form.csrf_token }}
             {{ render_form(form, novalidate=True) }}
         </div>
       </div>
