@@ -2,7 +2,7 @@
 {% block title %}Get All Cafés{% endblock %}
 {% block content %}
             <div class="container">
-            <div class="text-center mt-5">
+            <div class="text-center mt-5 table-responsive">
                 <table class="table">
                   <thead>
                     <tr>
@@ -27,8 +27,8 @@
                         <tr>
                             <th scope="row">{{ cafe.id }}</th>
                             <td>{{ cafe.name }}</td>
-                            <td><a href="{{ cafe.map_url }}">Google Maps</a></td>
-                            <td><a href="{{ cafe.img_url }}">View Image</a></td>
+                            <td>{% if safe_url(cafe.map_url) %}<a href="{{ cafe.map_url }}">Map</a>{% else %}Unavailable{% endif %}</td>
+                            <td>{% if safe_url(cafe.img_url) %}<a href="{{ cafe.img_url }}">View Image</a>{% else %}Unavailable{% endif %}</td>
                             <td>{{ cafe.location }}</td>
                             <td>{{ cafe.has_sockets }}</td>
                             <td>{{ cafe.has_toilet }}</td>
@@ -37,13 +37,20 @@
                             <td>{{ cafe.seats }}</td>
                             <td>{{ cafe.coffee_price }}</td>
                             {% if current_user.is_authenticated %}
-                                <td><a href="{{ url_for('update_cafe',cafe_id=cafe.id) }}">Update </a>
-                                {% if current_user.id == 1 %}
-                                    <a href="{{ url_for('delete_cafe', cafe_id = cafe.id) }}"> | Delete</a>
-                                </td>
+                                <td>
+                                {% if can_edit(cafe) %}<a href="{{ url_for('update_cafe', cafe_id=cafe.id) }}">Update</a>{% endif %}
+                                {% if is_admin() %}
+                                <form method="post" action="{{ url_for('delete_cafe', cafe_id=cafe.id) }}" class="d-inline">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                                </form>
                                 {% endif %}
+                                {% if not can_edit(cafe) %}—{% endif %}
+                                </td>
                             {% endif %}
                         </tr>
+                    {% else %}
+                        <tr><td colspan="{{ 12 if current_user.is_authenticated else 11 }}">No cafés have been added yet.</td></tr>
                     {% endfor %}
                   </tbody>
                 </table>
